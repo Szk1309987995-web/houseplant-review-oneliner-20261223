@@ -51,9 +51,13 @@ def main():
         "OUTPUT_DIR", "/output"
     )
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write(text + "\n")
-    print("wrote %d-char line to %s/entry.txt" % (len(text), out_dir))
+    # The grader may collect the output as another user, so make the
+    # file world-readable explicitly instead of relying on the umask.
+    os.chmod(out_path, 0o644)
+    print("wrote %d-char line to %s" % (len(text), out_path))
 
 
 if __name__ == "__main__":
